@@ -1,0 +1,24 @@
+trigger:
+- none   # manual trigger only
+
+pool:
+  vmImage: 'windows-latest'
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSpec: '18.x'
+
+- script: npm install
+  displayName: Install Dependencies
+
+- script: npm run build
+  displayName: Build Project
+
+- script: echo "CI Pipeline Successful - SAFE MODE"
+  displayName: Safety Message
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    pathToPublish: '$(Build.SourcesDirectory)'
+    artifactName: 'drop'
